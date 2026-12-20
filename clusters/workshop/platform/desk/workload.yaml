@@ -4,6 +4,7 @@ metadata:
   name: workshop-desk
 spec:
   replicas: 1
+  minReadySeconds: 5
   revisionHistoryLimit: 2
   strategy:
     rollingUpdate:
@@ -37,6 +38,10 @@ spec:
           ports:
             - name: https
               containerPort: 8443
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 8
           readinessProbe:
             exec:
               command:

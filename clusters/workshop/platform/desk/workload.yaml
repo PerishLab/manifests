@@ -47,7 +47,7 @@ spec:
               command:
                 - /bin/sh
                 - -ec
-                - test -S /run/workshop-desk/http.sock && test -r /run/identity/users && test -r /run/certificate/tls.crt && test -r /run/certificate/tls.key
+                - test -S /run/workshop-desk/http.sock && test -r /run/certificate/tls.crt && test -r /run/certificate/tls.key
             periodSeconds: 5
             timeoutSeconds: 2
           livenessProbe:
@@ -76,9 +76,6 @@ spec:
             - name: certificate
               mountPath: /run/certificate
               readOnly: true
-            - name: identity
-              mountPath: /run/identity
-              readOnly: true
             - name: temporary
               mountPath: /tmp
       volumes:
@@ -91,11 +88,7 @@ spec:
             type: Directory
         - name: certificate
           secret:
-            secretName: workshop-wildcard-tls
-            defaultMode: 0440
-        - name: identity
-          secret:
-            secretName: workshop-desk-auth
+            secretName: workshop-desk-tls
             defaultMode: 0440
         - name: temporary
           emptyDir:
